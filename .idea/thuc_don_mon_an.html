@@ -5,16 +5,113 @@
   <title>Thực đơn món ăn tiếp khách</title>
 </head>
 <body>
+<form>
 <h1>Tạo thực đơn</h1>
 
-  <h2>Khách Hàng</h2>
-  <h3>Họ tên và Công ty</h3>
-<div>
+<h2>Khách Hàng</h2>
+  <h2 id="doanKhach"><input type="text"></h2>
+<h3>Họ tên và Công ty</h3>
+<div id="khach" class="khachHang">
   <label>
-    <input type="text" id="tenKhach" placeholder="Điền tên">
-    <input type="radio" id="">
-    <input type="text" id="tenCongTy" placeholder="Nhập tên công ty">
-  </label>
+    <input type="text" name="tenkhach" placeholder="Điền tên">
+    <input type="text" name="tencongty" placeholder="Nhập tên công ty">
+    <p>Giới tính</p>
+    <input type="radio" name="gioiTinh" value="nam">Nam
+    <input type="radio" name="gioiTinh" value="nu">Nữ
+    <input type="radio" name="gioiTinh" value="khac">Khác
+  </label><br>
 </div>
+  <button type="button" onclick="themKhach()">Thêm khách hàng</button>
+  <script>
+    function themKhach() {
+      let stt = document.querySelectorAll(".khachHang").length +1;
+      let div = document.createElement("div")
+      div.className = "khachHang"
+      div.innerHTML = `
+<hr>
+      <input type="text" name="tenkhach" placeholder="Điền tên">
+    <input type="text" name="tencongty" placeholder="Nhập tên công ty">
+    <p>Giới tính</p>
+    <input type="radio" name="gioiTinh${stt}" value="nam">Nam
+    <input type="radio" name="gioiTinh${stt}" value="nu">Nữ
+    <input type="radio" name="gioiTinh${stt}" value="khac">Khác
+    <button onclick="this.parentElement.remove()">Xóa</button>
+      `;
+      document.getElementById("khach").appendChild(div);
+    }
+  </script>
+<h2>Thực Đơn</h2>
+<h3>Món khai vj</h3>
+  <label>
+    <p>Món rau</p>
+<select class="mon">
+  <option value="">---Chọn món---</option>
+  <option value="rauMuongSao">Rau muống sào</option>
+  <option value="rauXuXuSao">Rau Xu Xu sào</option>
+  <option value="rauBiSao">Rau bí sào</option>
+  <option value="MonGoi">Món gỏi</option>
+  <option value="rauTronJapan">Món salat kiểu Nhật</option>
+</select>
+  </label>
+  <label>
+    <p>Món súp</p>
+    <select class="mon">
+      <option value="">---Chọn súp---</option>
+      <option value="gaNam">Súp gà nấm</option>
+      <option value="caChua">Sup cà chua</option>
+      <option value="supTom">Súp tôm</option>
+      <option value="supNgo">Súp Ngô</option>
+    </select>
+  </label>
+  <h3>Món ăn kèm</h3>
+  <label>
+    <select class="mon">
+      <option value="">---Chọn món---</option>
+      <option value="nemRan">Nem rán</option>
+      <option value="gaHap">Gà hấp lá chanh</option>
+      <option value="chaMuc">Chả mực</option>
+      <option value="thitXien">Thịt xiên nướng</option>
+    </select>
+  </label>
+  <h3>Món chính</h3>
+  <label>
+    <select class="mon">
+      <option value="">---Chọn món---</option>
+      <option value="pho">Phở</option>
+      <option value="comRang">Cơm rang</option>
+      <option value="bunCha">Bún chả</option>
+      <option value="bunBo">Bún bò Huế</option>
+      <option value="miSao">Mì sào</option>
+    </select>
+  </label>
+  <button type="button" onclick="taoVanBan()">Tạo văn bản</button>
+  <button type="button" onclick="coppyNoiDung()">Coppy</button>
+  <button type="button" onclick="window.print()">In</button>
+  <div id="ketQua"></div>
+  <script>
+    function taoVanBan(){
+      let doan=document.querySelector("#doanKhach input").value
+      let ten=document.getElementById("khach");
+      let ds=document.querySelectorAll(".mon");
+      let monAn="";
+
+      ds.forEach(function (item,index){
+        if(intem,index)
+        monAn+=(index+1)+"."+item.value+"\n";
+      });
+      let noiDung=`
+      Thực đơn tiếp khách đoàn ${doan}
+      có các vị khác là ${ten}
+      Hôm nay thực đơn có món${monAn}
+      Chữ ký của quản lý`;
+      document.getElementById("ketQua").innerText=noiDung;
+    }
+    function coppyNoiDung(){
+      let text=document.getElementById("ketQua").innerText;
+      navigator.clipboard.writeText(text);
+      alert("Đã coppy!")
+    }
+  </script>
+</form>
 </body>
 </html>
